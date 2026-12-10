@@ -5,6 +5,7 @@
 	var navigation = document.querySelector('.primary-navigation');
 	var categoryItems = document.querySelectorAll('.menu-item--product-categories');
 	var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+	var isMobileNav = window.matchMedia('(max-width: 960px)');
 
 	if (!toggle || !navigation) {
 		return;
@@ -25,6 +26,18 @@
 		categoryToggle.addEventListener('click', function () {
 			setOpen(categoryToggle.getAttribute('aria-expanded') !== 'true');
 		});
+
+		var parentLink = item.querySelector(':scope > a');
+
+		if (parentLink) {
+			parentLink.addEventListener('click', function (event) {
+				if (!isMobileNav.matches) {
+					return;
+				}
+				event.preventDefault();
+				setOpen(canHover.matches || categoryToggle.getAttribute('aria-expanded') !== 'true');
+			});
+		}
 
 		item.addEventListener('mouseenter', function () {
 			if (canHover.matches) {
