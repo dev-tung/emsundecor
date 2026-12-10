@@ -1,0 +1,73 @@
+# EMSUNDECOR .gitignore
+# Ignore production deployment files and sensitive data
+
+# Production files
+/production/
+
+# WordPress core (optional - use if you want)
+# /wp-admin/
+# /wp-includes/
+# /index.php
+# /wp-*.php
+# /xmlrpc.php
+
+# WordPress uploads
+/wp-content/uploads/
+
+# WordPress plugins (optional - exclude if tracked)
+# /wp-content/plugins/
+
+# WordPress themes (keep emsundecor theme, ignore others)
+/wp-content/themes/twenty*/
+/wp-content/themes/index.php
+
+# Node modules
+node_modules/
+npm-debug.log
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*.backup
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Cache
+.cache/
+*.cache
+
+# System files
+.htaccess.backup
+.htaccess.old
+
+# Debug files
+debug.log
+error_log
+
+# Composer
+/vendor/
+composer.lock
+
+# Backups
+*.sql.backup
+*.sql.old
+*-backup.*
+backup/
+backups/
+
+# Sensitive files
+wp-config.php
+wp-config-local.php
