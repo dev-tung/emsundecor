@@ -1,0 +1,61 @@
+
+services:
+  # Dịch vụ WordPress
+  wordpress:
+    build: .
+    container_name: emsundecor-wordpress
+    ports:
+      - "80:80"
+    environment:
+      WORDPRESS_DB_HOST: mysql
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress_password
+      WORDPRESS_DEBUG: "true"
+    depends_on:
+      - mysql
+    volumes:
+      - ./:/var/www/html
+    networks:
+      - emsundecor-network
+    restart: unless-stopped
+
+  # Dịch vụ MySQL
+  mysql:
+    image: mysql:8.0
+    container_name: emsundecor-mysql
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress_password
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - emsundecor-network
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+
+  # PhpMyAdmin (tùy chọn - để quản lý database)
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: emsundecor-phpmyadmin
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: wordpress
+      PMA_PASSWORD: wordpress_password
+      PMA_ROOT_PASSWORD: root_password
+    depends_on:
+      - mysql
+    networks:
+      - emsundecor-network
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+
+networks:
+  emsundecor-network:
+    driver: bridge

@@ -1,0 +1,2 @@
+2026-12-10T13:33:22+00:00 CRITICAL Uncaught Error: Call to undefined function set_the_ID() in /var/www/html/test-product-render.php:22 CONTEXT: {"error":{"type":1,"file":"/var/www/html/test-product-render.php","line":22},"remote-logging":true,"backtrace":["#0 {main}"]}
+2026-12-10T13:33:27+00:00 CRITICAL Uncaught Error: Call to undefined function set_post_data() in /var/www/html/test-product-render.php:22 CONTEXT: {"error":{"type":1,"file":"/var/www/html/test-product-render.php","line":22},"remote-logging":true,"backtrace":["#0 {main}"]}
