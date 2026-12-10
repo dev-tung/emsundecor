@@ -120,8 +120,6 @@ $vip_slug = 'sinh-nhat-vip';
 									<h3><a href="<?php echo esc_url( get_permalink( $product_id ) ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h3>
 									<?php if ( $is_vip ) : ?>
 										<a class="text-link" href="<?php echo esc_url( home_url( '/lien-he/?product=' . rawurlencode( $product->get_name() ) ) ); ?>"><?php esc_html_e( 'Liên hệ hỏi giá', 'emsundecor' ); ?> <span aria-hidden="true">→</span></a>
-									<?php else : ?>
-										<p class="product-card__price"><?php echo wp_kses_post( $product->get_price_html() ); ?></p>
 									<?php endif; ?>
 								</div>
 							</article>
