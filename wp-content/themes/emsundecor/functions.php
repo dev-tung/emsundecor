@@ -33,6 +33,14 @@ function emsundecor_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'emsundecor_enqueue_assets' );
 
+function emsundecor_arrow_icon( $direction = 'right' ) {
+	$path = 'up-right' === $direction
+		? 'M5 11 11 5M6 5h5v5'
+		: 'M3 8h10M9 4l4 4-4 4';
+
+	return '<svg class="arrow-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="' . esc_attr( $path ) . '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
 function emsundecor_product_category_links() {
 	if ( ! taxonomy_exists( 'product_cat' ) ) {
 		return array();

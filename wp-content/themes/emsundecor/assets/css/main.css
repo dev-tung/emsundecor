@@ -627,6 +627,13 @@ html:not(.emsun-menu-js) .menu-item--product-categories:focus-within .product-ca
 	color: #5e3a06;
 }
 
+.arrow-icon {
+	flex-shrink: 0;
+	width: 1em;
+	height: 1em;
+	vertical-align: -0.125em;
+}
+
 .category-section {
 	background: var(--color-paper);
 }

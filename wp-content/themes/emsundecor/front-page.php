@@ -27,7 +27,7 @@ $vip_slug = 'sinh-nhat-vip';
 				<h1><?php esc_html_e( 'Sinh nhật thêm rực rỡ, khoảnh khắc thêm đáng nhớ', 'emsundecor' ); ?></h1>
 				<p class="hero-description"><?php esc_html_e( 'Khám phá các mẫu trang trí tiệc sinh nhật và lựa chọn phong cách phù hợp với ngày vui của bạn.', 'emsundecor' ); ?></p>
 				<div class="hero-actions">
-					<a class="button" href="<?php echo esc_url( home_url( '/san-pham/' ) ); ?>"><?php esc_html_e( 'Khám phá mẫu decor', 'emsundecor' ); ?><span aria-hidden="true">↗</span></a>
+					<a class="button" href="<?php echo esc_url( home_url( '/san-pham/' ) ); ?>"><?php esc_html_e( 'Khám phá mẫu decor', 'emsundecor' ); ?><?php echo emsundecor_arrow_icon( 'up-right' ); ?></a>
 					<a class="button button--outline" href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>"><?php esc_html_e( 'Liên hệ tư vấn', 'emsundecor' ); ?></a>
 				</div>
 				<div class="hero-note">
@@ -52,7 +52,7 @@ $vip_slug = 'sinh-nhat-vip';
 					<p class="eyebrow"><span class="eyebrow__line"></span><?php esc_html_e( 'TÌM THEO DỊP', 'emsundecor' ); ?></p>
 					<h2><?php esc_html_e( 'Chọn một chủ đề thật vui', 'emsundecor' ); ?></h2>
 				</div>
-				<a class="text-link" href="<?php echo esc_url( home_url( '/san-pham/' ) ); ?>"><?php esc_html_e( 'Xem tất cả sản phẩm', 'emsundecor' ); ?> <span aria-hidden="true">→</span></a>
+				<a class="text-link" href="<?php echo esc_url( home_url( '/san-pham/' ) ); ?>"><?php esc_html_e( 'Xem tất cả sản phẩm', 'emsundecor' ); ?> <?php echo emsundecor_arrow_icon(); ?></a>
 			</div>
 			<?php if ( ! is_wp_error( $categories ) && $categories ) : ?>
 				<div class="category-grid">
@@ -69,7 +69,7 @@ $vip_slug = 'sinh-nhat-vip';
 							<span class="category-card__number"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
 							<span class="category-card__icon" aria-hidden="true"><?php echo $is_vip ? '✦' : '🎈'; ?></span>
 							<span class="category-card__title"><?php echo esc_html( $category->name ); ?></span>
-							<span class="category-card__arrow" aria-hidden="true">↗</span>
+							<span class="category-card__arrow"><?php echo emsundecor_arrow_icon( 'up-right' ); ?></span>
 							<?php if ( $is_vip ) : ?>
 								<span class="category-card__note"><?php esc_html_e( 'Liên hệ để tư vấn', 'emsundecor' ); ?></span>
 							<?php endif; ?>
@@ -90,7 +90,7 @@ $vip_slug = 'sinh-nhat-vip';
 					<h2><?php esc_html_e( 'Mẫu decor nổi bật', 'emsundecor' ); ?></h2>
 					<p class="section-description"><?php esc_html_e( 'Tham khảo sản phẩm và mẫu trang trí được cập nhật từ EMSUNDECOR.', 'emsundecor' ); ?></p>
 				</div>
-				<a class="text-link" href="<?php echo esc_url( home_url( '/san-pham/' ) ); ?>"><?php esc_html_e( 'Đến cửa hàng', 'emsundecor' ); ?> <span aria-hidden="true">→</span></a>
+				<a class="text-link" href="<?php echo esc_url( home_url( '/san-pham/' ) ); ?>"><?php esc_html_e( 'Đến cửa hàng', 'emsundecor' ); ?> <?php echo emsundecor_arrow_icon(); ?></a>
 			</div>
 			<?php if ( function_exists( 'wc_get_products' ) ) : ?>
 				<?php
@@ -119,7 +119,7 @@ $vip_slug = 'sinh-nhat-vip';
 								<div class="product-card__body">
 									<h3><a href="<?php echo esc_url( get_permalink( $product_id ) ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h3>
 									<?php if ( $is_vip ) : ?>
-										<a class="text-link" href="<?php echo esc_url( home_url( '/lien-he/?product=' . rawurlencode( $product->get_name() ) ) ); ?>"><?php esc_html_e( 'Liên hệ hỏi giá', 'emsundecor' ); ?> <span aria-hidden="true">→</span></a>
+										<a class="text-link" href="<?php echo esc_url( home_url( '/lien-he/?product=' . rawurlencode( $product->get_name() ) ) ); ?>"><?php esc_html_e( 'Liên hệ hỏi giá', 'emsundecor' ); ?> <?php echo emsundecor_arrow_icon(); ?></a>
 									<?php endif; ?>
 								</div>
 							</article>
@@ -144,7 +144,7 @@ $vip_slug = 'sinh-nhat-vip';
 				<h2><?php esc_html_e( 'Ngày vui của bạn xứng đáng có một không gian thật riêng.', 'emsundecor' ); ?></h2>
 				<p><?php esc_html_e( 'Cùng EMSUNDECOR tìm mẫu trang trí phù hợp với dịp đặc biệt của gia đình.', 'emsundecor' ); ?></p>
 			</div>
-			<a class="button button--light" href="<?php echo esc_url( home_url( '/dat-dich-vu/' ) ); ?>"><?php esc_html_e( 'Gửi yêu cầu', 'emsundecor' ); ?><span aria-hidden="true">↗</span></a>
+			<a class="button button--light" href="<?php echo esc_url( home_url( '/dat-dich-vu/' ) ); ?>"><?php esc_html_e( 'Gửi yêu cầu', 'emsundecor' ); ?><?php echo emsundecor_arrow_icon( 'up-right' ); ?></a>
 		</div>
 	</section>
 
