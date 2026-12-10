@@ -1507,6 +1507,7 @@ html:not(.emsun-menu-js) .menu-item--product-categories:focus-within .product-ca
 	}
 
 	.product-grid {
+		grid-template-columns: 1fr;
 		gap: 12px;
 	}
 
