@@ -151,3 +151,92 @@ function emsundecor_render_contact_actions() {
 	<?php
 }
 add_action( 'wp_footer', 'emsundecor_render_contact_actions', 30 );
+
+// Translate WooCommerce strings to Vietnamese
+function emsundecor_translate_woocommerce_strings( $translation, $text, $domain ) {
+	$translations = array(
+		'Add to cart' => 'Thêm vào giỏ hàng',
+		'in stock' => 'còn hàng',
+		'in Stock' => 'Còn hàng',
+		'in STOCK' => 'Còn hàng',
+		'Description' => 'Mô tả',
+		'Reviews' => 'Đánh giá',
+		'Related products' => 'Sản phẩm liên quan',
+		'Related Products' => 'Sản phẩm liên quan',
+		'Category:' => 'Danh mục:',
+		'Category' => 'Danh mục',
+		'No reviews yet' => 'Chưa có đánh giá',
+		'Be the first to review' => 'Hãy là người đầu tiên đánh giá',
+		'Quantity' => 'Số lượng',
+		'Product quantity' => 'Số lượng sản phẩm',
+		'SKU:' => 'Mã sản phẩm:',
+		'Stock status' => 'Tình trạng kho',
+		'Share on' => 'Chia sẻ',
+		'Email to a Friend' => 'Gửi email cho bạn',
+		'Sort by popularity' => 'Sắp xếp theo phổ biến',
+		'Sort by average rating' => 'Sắp xếp theo đánh giá',
+		'Sort by latest' => 'Sắp xếp theo mới nhất',
+		'Sort by price: low to high' => 'Sắp xếp giá: thấp đến cao',
+		'Sort by price: high to low' => 'Sắp xếp giá: cao đến thấp',
+		'Default sorting' => 'Sắp xếp mặc định',
+		'Showing all 1 result' => 'Hiển thị tất cả 1 kết quả',
+		'Next' => 'Tiếp theo',
+		'Previous' => 'Trước đó',
+		'Your email address will not be published.' => 'Địa chỉ email của bạn sẽ không được công bố.',
+		'Required fields are marked' => 'Các trường bắt buộc được đánh dấu',
+		'Comment' => 'Bình luận',
+		'Name' => 'Tên',
+		'Email' => 'Email',
+		'Website' => 'Trang web',
+		'Save my name, email, and website in this browser for the next time I comment.' => 'Lưu tên, email và trang web của tôi trong trình duyệt này cho lần tôi bình luận tiếp theo.',
+		'Post comment' => 'Gửi bình luận',
+		'Please note: comments must be approved before they are published.' => 'Lưu ý: bình luận phải được phê duyệt trước khi được xuất bản.',
+		'Review' => 'Đánh giá',
+	);
+
+	if ( isset( $translations[ $text ] ) ) {
+		return $translations[ $text ];
+	}
+
+	return $translation;
+}
+add_filter( 'gettext', 'emsundecor_translate_woocommerce_strings', 20, 3 );
+
+// Translate stock status
+function emsundecor_woocommerce_get_stock_html( $html, $product ) {
+	if ( $product->is_in_stock() ) {
+		$stock = $product->get_stock_quantity();
+		if ( $stock ) {
+			$html = sprintf( '%d còn hàng', $stock );
+		} else {
+			$html = 'Còn hàng';
+		}
+	} else {
+		$html = 'Hết hàng';
+	}
+	return $html;
+}
+add_filter( 'woocommerce_get_availability_text', 'emsundecor_woocommerce_get_stock_html', 10, 2 );
+
+// Translate product tabs
+function emsundecor_woocommerce_product_tabs( $tabs ) {
+	if ( isset( $tabs['reviews'] ) ) {
+		$tabs['reviews']['title'] = __( 'Đánh giá', 'woocommerce' );
+	}
+	if ( isset( $tabs['description'] ) ) {
+		$tabs['description']['title'] = __( 'Mô tả', 'woocommerce' );
+	}
+	return $tabs;
+}
+add_filter( 'woocommerce_product_tabs', 'emsundecor_woocommerce_product_tabs' );
+
+// Translate gettext strings for WooCommerce with regex patterns
+function emsundecor_translate_woocommerce_patterns( $translation, $text, $domain ) {
+	// Translate "Reviews (n)" to "Đánh giá (n)"
+	if ( preg_match( '/^Reviews \(\d+\)$/', $text ) ) {
+		return preg_replace( '/^Reviews /', __( 'Đánh giá ', 'woocommerce' ), $text );
+	}
+	
+	return $translation;
+}
+add_filter( 'gettext', 'emsundecor_translate_woocommerce_patterns', 19, 3 );
